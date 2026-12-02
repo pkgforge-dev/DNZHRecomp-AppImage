@@ -6,7 +6,7 @@ ARCH=$(uname -m)
 
 echo "Installing package dependencies..."
 echo "---------------------------------------------------------------"
-pacman -Syu --noconfirm sdl2-compat vulkan-headers
+pacman -Syu --noconfirm sdl2-compat vulkan-headers imagemagick
 
 echo "Installing debloated packages..."
 echo "---------------------------------------------------------------"
@@ -28,3 +28,9 @@ mkdir -p ./AppDir/bin
 bsdtar -xvf /tmp/app.zip -C .
 bsdtar -xvf ./DNZHRecompiled.tar.gz -C ./AppDir/bin
 wget -q -O ./AppDir/bin/recompcontrollerdb.txt https://raw.githubusercontent.com/mdqinc/SDL_GameControllerDB/master/gamecontrollerdb.txt
+
+mkdir -p ./AppDir
+curl -fsSL --retry 3 'https://gitlab.com/sonicdcer/DNZHRecomp/-/raw/main/icons/512.png?ref_type=heads' -o /tmp/icon.png
+magick /tmp/icon.png -resize 512x512! -depth 8 -colors 256 -strip \
+	-define png:compression-level=9 ./AppDir/.DirIcon
+cp ./AppDir/.DirIcon ./AppDir/DNZHRecompiled.png
